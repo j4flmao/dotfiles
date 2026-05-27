@@ -1,0 +1,19 @@
+# SSH Config Template
+# Copy host-specific configs to ~/.ssh/config
+#
+# Host example
+#   HostName example.com
+#   User myuser
+#   Port 22
+#   IdentityFile ~/.ssh/id_ed25519
+#   ServerAliveInterval 60
+#   ServerAliveCountMax 3
+
+Host *
+  ServerAliveInterval 60
+  ServerAliveCountMax 3
+  TCPKeepAlive yes
+  Compression yes
+  # Use ed25519 keys by default
+  IdentityFile ~/.ssh/id_ed25519
+  # ForwardAgent yes

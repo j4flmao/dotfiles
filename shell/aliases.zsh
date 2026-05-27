@@ -1,0 +1,47 @@
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias ~='cd ~'
+
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -la --icons --group-directories-first --git'
+alias lt='eza --tree --level=2 --icons'
+alias la='eza -a --icons'
+
+alias cat='bat --paging=never'
+alias cata='bat'
+
+alias grep='rg'
+alias sd='sd'
+
+alias g='git'
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+alias gl='git log --oneline --graph --decorate'
+alias gd='git diff'
+alias lg='lazygit'
+alias lzd='lazydocker'
+
+alias v='nvim'
+alias vi='nvim'
+alias vim='nvim'
+
+alias ta='tmux attach -t'
+alias tn='tmux new -s'
+alias tl='tmux list-sessions'
+alias tk='tmux kill-session -t'
+
+alias reload='source ~/.zshrc'
+alias dotfiles='cd "$DOTFILES"'
+alias df='df -h'
+alias du='du -sh'
+alias free='free -h'
+alias ports='ss -tulpn'
+alias myip='curl -s ifconfig.me'
+alias btm='btm --theme gruvbox'
+
+alias rm='rm -i'
+alias cp='cp -i'
+alias mv='mv -i'

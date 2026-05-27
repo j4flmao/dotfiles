@@ -1,0 +1,9 @@
+if [[ -L "$HOME/.zshenv" ]]; then
+  DOTFILES="$(dirname "$(dirname "$(readlink "$HOME/.zshenv")")")"
+else
+  DOTFILES="$HOME/.dotfiles"
+fi
+
+export DOTFILES
+export CARGO_HOME="$HOME/.cargo"
+export PATH="$CARGO_HOME/bin:$PATH"

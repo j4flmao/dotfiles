@@ -1,0 +1,13 @@
+local/
+*.secret
+.env
+
+*.swp
+*.swo
+*~
+.DS_Store
+
+logs/
+*.log
+
+!nvim/lazy-lock.json

@@ -1,0 +1,73 @@
+[user]
+    name  = YOUR_NAME
+    email = YOUR_EMAIL
+
+[core]
+    editor     = nvim
+    pager      = delta
+    excludesFile = ~/.gitignore_global
+    autocrlf   = input
+    whitespace = trailing-space,space-before-tab
+
+[init]
+    defaultBranch = main
+
+[pull]
+    rebase = false
+
+[push]
+    autoSetupRemote = true
+
+[merge]
+    conflictstyle = diff3
+    tool = nvim
+
+[diff]
+    colorMoved = default
+
+[delta]
+    navigate         = true
+    light            = false
+    side-by-side     = false
+    line-numbers     = true
+    syntax-theme     = Catppuccin-mocha
+    file-style       = bold yellow ul
+    file-decoration-style = none
+    hunk-header-style    = file line-number syntax
+
+[interactive]
+    diffFilter = delta --color-only
+
+[alias]
+    st  = status -sb
+    co  = checkout
+    br  = branch
+    ci  = commit
+    cm  = commit -m
+    ca  = commit --amend
+    can = commit --amend --no-edit
+    lg  = log --oneline --graph --decorate --all
+    ll  = log --pretty=format:'%C(yellow)%h%Creset %C(blue)%ar%Creset %C(green)%an%Creset %s' -20
+    d   = diff
+    ds  = diff --staged
+    f   = fetch --all --prune
+    pl  = pull --rebase
+    ps  = push
+    pf  = push --force-with-lease
+    rb  = rebase
+    rba = rebase --abort
+    rbc = rebase --continue
+    cp  = cherry-pick
+    sl  = stash list
+    sa  = stash apply
+    ss  = stash save
+    undo = reset HEAD~1 --mixed
+    unstage = reset HEAD --
+    aliases = config --get-regexp alias
+    whoami = config user.email
+
+[color]
+    ui = auto
+
+[credential]
+    helper = store

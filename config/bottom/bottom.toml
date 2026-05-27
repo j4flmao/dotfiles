@@ -1,0 +1,37 @@
+[colors]
+# Catppuccin Mocha palette
+low_battery_color = "#f38ba8"
+high_battery_color = "#a6e3a1"
+
+[colors.cpu]
+good = "#a6e3a1"
+medium = "#f9e2af"
+bad = "#f38ba8"
+
+[colors.mem]
+good = "#a6e3a1"
+medium = "#f9e2af"
+bad = "#f38ba8"
+
+[colors.net]
+good = "#a6e3a1"
+medium = "#f9e2af"
+bad = "#f38ba8"
+
+[colors.disk]
+good = "#a6e3a1"
+medium = "#f9e2af"
+bad = "#f38ba8"
+
+[colors.temp]
+good = "#a6e3a1"
+medium = "#f9e2af"
+bad = "#f38ba8"
+
+[flags]
+# Default widgets
+default_widget_count = 4
+default_widget_type = "cpu"
+grouping = "auto"
+hide_avg_cpu = false
+dot_dot = "always"

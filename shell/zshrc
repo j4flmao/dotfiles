@@ -1,0 +1,41 @@
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_CACHE_HOME="$HOME/.cache"
+
+if [ -z "$DOTFILES" ]; then
+  if [[ -L "$HOME/.zshrc" ]]; then
+    DOTFILES="$(dirname "$(dirname "$(readlink "$HOME/.zshrc")")")"
+  else
+    DOTFILES="$HOME/.dotfiles"
+  fi
+fi
+
+source "$DOTFILES/shell/exports.zsh"
+source "$DOTFILES/shell/plugins.zsh"
+source "$DOTFILES/shell/aliases.zsh"
+source "$DOTFILES/shell/functions.zsh"
+
+[[ -f "$DOTFILES/local/exports.zsh" ]] && source "$DOTFILES/local/exports.zsh"
+[[ -f "$DOTFILES/local/aliases.zsh" ]] && source "$DOTFILES/local/aliases.zsh"
+
+HOSTNAME_SLUG="${HOST:-$(hostname -s)}"
+HOST_CONFIG="$DOTFILES/hosts/$HOSTNAME_SLUG/local.zsh"
+[[ -f "$HOST_CONFIG" ]] && source "$HOST_CONFIG"
+
+_dotfiles_autoupdate() {
+  local stamp="$DOTFILES/.last_update"
+  local now interval=604800
+  now=$(date +%s)
+  if [ ! -f "$stamp" ]; then
+    echo "$now" > "$stamp"
+    return
+  fi
+  local last
+  last=$(cat "$stamp")
+  if (( now - last > interval )); then
+    echo "$now" > "$stamp"
+    echo "[dotfiles] Running auto-update..."
+    "$DOTFILES/scripts/update.sh" &
+  fi
+}
+_dotfiles_autoupdate

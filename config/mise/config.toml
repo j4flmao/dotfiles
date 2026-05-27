@@ -1,0 +1,9 @@
+[tools]
+# Global language versions
+node = "lts"
+python = "latest"
+
+[settings]
+experimental = true
+jobs = 4
+verbose = false
